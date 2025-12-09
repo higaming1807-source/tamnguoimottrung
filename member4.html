@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Thành viên</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js"></script>
+</head>
+
+<canvas id="aiNetwork"></canvas>
+
+<body class="member-page">
+
+<body class="fade-in">
+
+<button class="back-btn glass" onclick="goBack()">⬅ Back</button>
+
+<h2 class="title neon">👤 TRỊNH THỊ ÁNH VY 👤</h2>
+
+<div class="profile glass floating">
+    <img src="gen-h-image7.jpg" class="image-glow">
+</div>
+
+<footer class="fade-text">
+    Xin chào mọi người!Mình là Ánh Vy.<br>
+    Mình luôn coi trọng sự cố gắng và trách nhiệm trong mọi việc.<br>
+    Mình thích lắng nghe,học hỏi và không ngừng hoàn thiện bản thân để hướng đến một cuộc sống ý nghĩa hơn.<br>
+    Sau những giờ học căng thẳng,stress thì việc nấu ăn đã giúp bản thân em cảm thấy thoải mải,giải tỏa mọi áp lực.<br>
+    khi được hòa mình vào công việc ấy,em cảm thấy bản thân sáng tạo và quên hết mệt mỏi.<br>
+    <br>
+    <br>
+    <br>
+    <br>
+</footer>
+ 
+<div class="profile glass floating">
+    <img src="gen-h-image8.jpg" class="image-glow">
+</div>
+
+<footer class="fade-text">
+    Du lịch là một điều gì đó mà ai cũng mong ước,bản thân em cũng không ngoại lệ.<br>
+    Sau mỗi chuyến đi ấy giúp bản thân học hỏi được nhiều điều mới, du lịch cũng là cách giúp em thoát khỏi những căng thẳng và tạo ra nhiều kỉ niệm thật đáng nhớ.<br>
+    Mỗi khi chạm vào đất và chăm sóc từng mầm cây,em cảm thấy tâm hồn mình nhẹ nhàng hơn.<br>
+    Nhìn vào từng mầm cây lớn lên từng ngày cho em cảm giác yên bình.<br>
+    Làm vườn giúp em gần gũi với thiên nhiên hơn và tìm lại sự cân bằng sau những giờ học.<br>
+    <br>
+    <br>
+    <br>
+</footer>
+
+<br>
+<br>
+<br>
+
+<div class="profile glass floating">
+    <video controls width="350" class="video-shadow">
+        <source src="video4.mp4">
+    </video>
+</div>
+
+<footer class="fade-text">
+    Tính cách:Vui vẻ, hòa đồng,cở mở<br>
+    Mục tiêu tương lai:<br>
+    Đậu vào trường đại học mơ ước.<br>
+    Nâng cao kĩ năng mềm và trải nghiệm thêm nhiều điều mới.<br>
+    Cải thiện bản thân,trở thành người sống tự lập và có trách nhiệm.<br>
+    <br>
+    <br>
+    <br>
+</footer>
+
+<script>
+const canvas = document.getElementById("aiNetwork");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+const numberOfParticles = 160;
+let mouse = { x: null, y: null, radius: 120 }; 
+
+window.addEventListener("mousemove", function(event){
+    mouse.x = event.x;
+    mouse.y = event.y;
+});
+
+class Particle {
+    constructor(){
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = 2;
+        this.speedX = (Math.random() - 0.5) * 1.1;
+        this.speedY = (Math.random() - 0.5) * 1.1;
+    }
+
+    update() {
+        let dx = mouse.x - this.x;
+        let dy = mouse.y - this.y;
+        let distance = Math.sqrt(dx * dx + dy * dy);
+
+        if (distance < mouse.radius) {
+            this.x -= dx / 10;  
+            this.y -= dy / 10;
+        } else {
+            this.x += this.speedX;
+            this.y += this.speedY;
+        }
+
+        if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+    }
+
+    draw(){
+        ctx.fillStyle = "rgba(2555,255,255,0.9)"; 
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+    }
+}
+
+function init(){
+    particles = [];
+    for(let i = 0; i < numberOfParticles; i++){
+        particles.push(new Particle());
+    }
+}
+
+function connectParticles(){
+    for(let a = 0; a < particles.length; a++){
+        for(let b = a; b < particles.length; b++){
+            let dx = particles[a].x - particles[b].x;
+            let dy = particles[a].y - particles[b].y;
+            let distance = Math.sqrt(dx * dx + dy * dy);
+
+            if(distance < 150){
+                let opacity = 1 - (distance / 150);
+                ctx.strokeStyle = "rgba(255,255,255," + opacity + ")";
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(particles[a].x, particles[a].y);
+                ctx.lineTo(particles[b].x, particles[b].y);
+                ctx.stroke();
+            }
+        }
+    }
+}
+
+function animate(){
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => { p.update(); p.draw(); });
+    connectParticles();
+    requestAnimationFrame(animate);
+}
+
+init();
+animate();
+
+window.addEventListener("resize", ()=>{
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    init();
+});
+</script>
+
+</body>
+</html>
+
